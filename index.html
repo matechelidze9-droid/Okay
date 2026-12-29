@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loading...</title>
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    #bait {
+      text-align: center;
+      padding: 20px;
+    }
+    button {
+      padding: 14px 28px;
+      font-size: 18px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #scare {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      background: black;
+    }
+    @keyframes flash {
+      0%, 100% { filter: invert(0); }
+      50% { filter: invert(1); }
+    }
+    .flashing {
+      animation: flash 0.08s infinite;
+    }
+  </style>
+</head>
+<body>
+  <div id="bait">
+    <h2>Verification Required</h2>
+    <p>Tap below to view this video.</p>
+    <button onclick="triggerScare()">Continue</button>
+  </div>
+
+  <img id="scare" src="IMG_e13d2376-d0f8-4ec8-ae1e-7eaef7a.jpg" alt="">
+  <audio id="audio" src="loud-jumpscare-1-real.mp3" preload="auto"></audio>
+
+  <script>
+    function triggerScare() {
+      const bait = document.getElementById('bait');
+      const scare = document.getElementById('scare');
+      const audio = document.getElementById('audio');
+
+      bait.style.display = 'none';
+      scare.style.display = 'block';
+      scare.classList.add('flashing');
+
+      audio.volume = 1.0;
+      audio.play().catch(() => {});
+    }
+  </script>
+</body>
+</html>
